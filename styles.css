@@ -222,7 +222,7 @@ body {
   word-break: break-all;
 }
 
-/* 输入已改变，结果不再对应当前名称 */
+/* 输入已改变，结果不再对应当前昵称 */
 .result.is-stale {
   border-style: dashed;
   opacity: 0.55;

@@ -73,7 +73,7 @@ check("app.js 不使用 innerHTML（防用户输入拼进 HTML）", !/innerHTML/
 check("app.js 不依赖已废弃的 execCommand", !/execCommand\s*\(/.test(js));
 check("宽度上限常量为 6", /const MAX_WIDTH = 6;/.test(js));
 check("显示宽度与字位占用两套度量并存", /function charWidth/.test(js) && /function slotWidth/.test(js));
-check("预览区不渲染占位文案", !html.includes("请先生成名称") && !js.includes('"无法生成"'));
+check("预览区不渲染占位文案", !html.includes("请先生成昵称") && !js.includes('"无法生成"'));
 
 // ---- 关键视觉属性 ----
 const must = [

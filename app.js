@@ -10,7 +10,7 @@ const invisibleSet = new Set(invisibleChars);
 // 生成结果的唯一事实来源，复制与渲染都读它，不再从 DOM 反查
 let output = "";
 let statusTimer = null;
-let stale = false; // 输入已改变、结果不再对应当前名称
+let stale = false; // 输入已改变、结果不再对应当前昵称
 let composing = false; // 输入法组合标志，仅用于禁止改写 value
 
 function isInvisible(ch) {
@@ -21,7 +21,7 @@ function getRandomChar() {
   return invisibleChars[Math.floor(Math.random() * invisibleChars.length)];
 }
 
-// 唯一的宽度口径：隐形字符占 0，中文/全角/CJK 标点占 1，其余半角占 0.5
+// 唯一的宽度口径：空白字符占 0，中文/全角/CJK 标点占 1，其余半角占 0.5
 function charWidth(ch) {
   if (isInvisible(ch)) return 0;
   const code = ch.codePointAt(0);
@@ -40,7 +40,7 @@ function measure(str) {
   return width;
 }
 
-// 字位占用：隐形字符也占 1 个字位。计数与配额用它，裁剪用上面的显示宽度
+// 字位占用：空白字符也占 1 个字位。计数与配额用它，裁剪用上面的显示宽度
 function slotWidth(ch) {
   return isInvisible(ch) ? 1 : charWidth(ch);
 }
@@ -80,7 +80,7 @@ function onNameInput(event) {
     if (caret > kept.length) input.setSelectionRange(kept.length, kept.length);
   }
 
-  // 计数按字位算：隐形字符不是 0，粘回生成结果时能如实反映已占用的名额
+  // 计数按字位算：空白字符不是 0，粘回生成结果时能如实反映已占用的名额
   const slots = measureSlots(input.value);
   document.getElementById("charCount").textContent = formatWidth(slots);
   document.getElementById("counter").className =
@@ -149,11 +149,11 @@ function generate() {
   const input = document.getElementById("name");
   let visible = "";
   for (const ch of input.value) {
-    // 剥离已存在的隐形字符，重复生成不会叠加
+    // 剥离已存在的空白字符，重复生成不会叠加
     if (!isInvisible(ch)) visible += ch;
   }
 
-  // 资格按字位算：每个隐形字符占 1 个字位，剩余几个字位就补几个
+  // 资格按字位算：每个空白字符占 1 个字位，剩余几个字位就补几个
   const used = measureSlots(visible);
   const padCount = Math.floor(MAX_WIDTH - used);
 
@@ -162,7 +162,7 @@ function generate() {
     stale = false;
     clearResult();
     updateActions();
-    setStatus("名称已占满 6 字上限，请删减字符后重试。", "error");
+    setStatus("昵称已占满 6 字上限，请删减字符后重试。", "error");
     return;
   }
 
@@ -181,11 +181,11 @@ function generate() {
 
 async function copyResult() {
   if (!output || stale) {
-    setStatus("暂无可复制的内容，请先生成名称。", "error");
+    setStatus("暂无可复制的内容，请先生成昵称。", "error");
     return;
   }
   if (await writeClipboard(output)) {
-    setStatus("已复制 " + Array.from(output).length + " 个字符（含隐形字符）", "ok");
+    setStatus("已复制 " + Array.from(output).length + " 个字符（含空白字符）", "ok");
     return;
   }
   // 降级：自动全选，用户按键完成复制
@@ -209,7 +209,7 @@ async function writeClipboard(text) {
   }
 }
 
-// 全选预览区内容（含隐形字符），复制由用户按键/长按完成
+// 全选预览区内容（含空白字符），复制由用户按键/长按完成
 function selectResult() {
   if (!window.getSelection || !document.createRange) return false;
   const sel = window.getSelection();
