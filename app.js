@@ -185,7 +185,7 @@ async function copyResult() {
     return;
   }
   if (await writeClipboard(output)) {
-    setStatus("已复制 " + Array.from(output).length + " 个字符（含空白字符）", "ok");
+    setStatus("已复制", "ok");
     return;
   }
   // 降级：自动全选，用户按键完成复制
